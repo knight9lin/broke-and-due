@@ -158,7 +158,8 @@ export class BrokeAndDueGame {
   }
 
   addFloater(x, y, text, color = '#f8fafc') {
-    this.floaters.push({ x, y, text, color, life: 1.35, maxLife: 1.35 });
+    const safeY = y < 120 ? Math.max(96, y) : y;
+    this.floaters.push({ x, y: safeY, text, color, life: 1.35, maxLife: 1.35 });
   }
 
   addBurst(x, y, color, count = 10) {
@@ -208,7 +209,7 @@ export class BrokeAndDueGame {
     this.player.shieldTime = 2.8;
     this.player.shieldCooldown = 5.5;
     this.addBurst(this.player.x, this.player.y, '#38bdf8', 14);
-    this.addFloater(this.player.x, this.player.y - 44, 'DND FOCUS SHIELD!', '#38bdf8');
+    this.addFloater(this.player.x, this.player.y - 26, 'DND FOCUS SHIELD!', '#38bdf8');
     this.emitAudio('shield');
     return true;
   }
@@ -707,7 +708,7 @@ export class BrokeAndDueGame {
     }
     for (let i = this.floaters.length - 1; i >= 0; i--) {
       const fl = this.floaters[i];
-      fl.y -= 26 * dt;
+      fl.y = Math.max(92, fl.y - 20 * dt);
       fl.life -= dt;
       if (fl.life <= 0) this.floaters.splice(i, 1);
     }
