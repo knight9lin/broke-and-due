@@ -1,0 +1,10 @@
+{
+  "name": "broke-and-due",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Broke & Due — Survive Finals Week on $42 in an AI-Driven Explorable Browser Game (Larpathon 2026)",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "license": "MIT"
+}
