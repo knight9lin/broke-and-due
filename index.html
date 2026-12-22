@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Broke &amp; Due — Survive Finals Week on $42 (AI Browser Game)</title>
+  <meta name="description" content="Turn surviving college finals week on $42 into an AI-driven explorable 2D campus survival game where an adaptive UCB1 AI Director hunts your focus, budget, and sanity." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">$42</div>
+        <div>
+          <div class="brand-title">BROKE <span>&amp; DUE</span></div>
+          <div class="brand-sub">Survive Finals Week on $42 · Adaptive UCB1 AI Director · 5 Explorable Campus Zones</div>
+        </div>
+      </div>
+
+      <div class="mode-bar" role="tablist" aria-label="Game Modes">
+        <button class="mode-btn active" data-mode="survival" type="button">Finals Survival</button>
+        <button class="mode-btn" data-mode="daily" type="button">Daily Seed</button>
+        <button class="mode-btn" data-mode="chaos" type="button">90s Chaos</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="muteBtn" class="btn btn-ghost" type="button">SFX: On</button>
+        <button id="restartBtn" class="btn btn-primary" type="button">New Run</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Top 5-Metric Survival Telemetry -->
+    <section class="hud-strip" aria-label="Survival HUD">
+      <div class="hud-card" id="walletCard">
+        <div class="hud-top"><span>WALLET</span><strong class="mono" id="walletVal">$42.00</strong></div>
+        <div class="bar"><div class="bar-fill fill-green" id="walletBar" style="width:84%"></div></div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-top"><span>ENERGY</span><strong class="mono" id="energyVal">88%</strong></div>
+        <div class="bar"><div class="bar-fill fill-amber" id="energyBar" style="width:88%"></div></div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-top"><span>SANITY</span><strong class="mono" id="sanityVal">86%</strong></div>
+        <div class="bar"><div class="bar-fill fill-indigo" id="sanityBar" style="width:86%"></div></div>
+      </div>
+
+      <div class="hud-card hud-clock">
+        <div class="hud-top"><span id="dayLabel">DAY 1 / 5</span><strong class="mono" id="clockVal">42.0s</strong></div>
+        <div class="hud-sub" id="dueSub">Assignments: 0 / 4 · Flow 1.0×</div>
+      </div>
+
+      <div class="hud-card hud-score">
+        <div class="hud-top"><span>SCORE</span><strong class="mono" id="scoreVal">0</strong></div>
+        <div class="hud-sub" id="bestSub">Best: 0 · Seed #—</div>
+      </div>
+    </section>
+
+    <!-- Main Playable Stage + Live AI Director Brain -->
+    <section class="stage-grid">
+      <div class="canvas-col">
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="960" height="560"></canvas>
+
+          <!-- Live Toast Feed inside Canvas top-left -->
+          <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+          <!-- Compact Start / How-to-Play Overlay (dismisses on click/WASD) -->
+          <div id="startOverlay" class="overlay">
+            <div class="modal-card">
+              <div class="pill">LARPATHON 2026 · REAL-LIFE SURVIVAL GAME</div>
+              <h1>Survive Finals Week on <span>$42</span></h1>
+              <p class="modal-desc">
+                Four assignments due. $42 left until month-end. An <strong>Adaptive UCB1 AI Director</strong> learns your habits in real time and ambushes your weak spots with notification swarms, $11 impulse takeout traps, noisy dorm waves, and chatty hallway NPCs.
+              </p>
+              <div class="how-grid">
+                <div class="how-item"><strong>1. Study &amp; Deliver</strong><span>Walk to <em>Quiet Library</em> (2.3× speed), reach 100%, deliver to <em>Exam Hall</em>.</span></div>
+                <div class="how-item"><strong>2. Focus Shield (SPACE)</strong><span>Deflect incoming red notification swarms into instant Flow Combo + progress.</span></div>
+                <div class="how-item"><strong>3. Budget &amp; Rest (E)</strong><span>Prep $4 meals at <em>Canteen</em>, nap at <em>Dorm</em>, or hustle +$16 at <em>Bounty Cafe</em>.</span></div>
+              </div>
+              <div class="modal-actions">
+                <button id="playNowBtn" class="btn btn-primary btn-lg" type="button">Start Surviving (WASD / Click Map)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post-Run Behavioral Coping Debrief Overlay -->
+          <div id="endOverlay" class="overlay hidden">
+            <div class="modal-card">
+              <div class="pill" id="endPill">RUN COMPLETE</div>
+              <h2 id="endTitle">Finals Week Result</h2>
+              <p class="modal-desc" id="endReason"></p>
+              <div class="debrief-box">
+                <div class="debrief-head">
+                  <span>AI BEHAVIORAL COPING DEBRIEF</span>
+                  <strong id="archetypeBadge">—</strong>
+                </div>
+                <ul id="debriefList"></ul>
+              </div>
+              <div class="modal-actions">
+                <button id="playAgainBtn" class="btn btn-primary btn-lg" type="button">Ok, One More Try!</button>
+                <button id="tryChaosBtn" class="btn btn-ghost btn-lg" type="button">Try 90s Chaos Mode</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tactile Bottom Control Deck (works by mouse OR keyboard) -->
+        <div class="control-deck">
+          <div class="zone-pill" id="zoneStatusPill">Zone: Dorm Room 402</div>
+          <div class="action-buttons">
+            <button id="shieldBtn" class="btn btn-cyan" type="button">[SPACE] Focus Shield</button>
+            <button id="zoneActionBtn" class="btn btn-amber" type="button">[E] Power Nap</button>
+            <button id="ramenBtn" class="btn btn-ghost" type="button">[R] $2.50 Ramen</button>
+            <button id="swatBtn" class="btn btn-ghost" type="button">[F] Mute Ping</button>
+          </div>
+          <div class="controls-hint">Move: <kbd>WASD</kbd> / Click Map · Click Pings to Swat</div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Transparent Adaptive UCB1 AI Adversary Brain -->
+      <aside class="ai-panel">
+        <div class="ai-head">
+          <div>
+            <div class="eyebrow">LIVE AI ADVERSARY BRAIN</div>
+            <h2>Contextual UCB1 Director</h2>
+          </div>
+          <span class="ai-pulse" id="aiPullsBadge">0 decisions</span>
+        </div>
+
+        <div class="weakness-box">
+          <div class="weakness-k">DETECTED PLAYER WEAKNESS</div>
+          <div class="weakness-v" id="weaknessVal">Calibrating habits…</div>
+          <p class="weakness-reason" id="aiReasonVal">Walk to Quiet Library or Budget Canteen—the AI adapts its next tactic to your real-time behavior.</p>
+        </div>
+
+        <div class="arms-section">
+          <div class="section-label">ONLINE LEARNED TACTIC WEIGHTS (Q-VALUE + CONTEXT)</div>
+          <div id="armsList" class="arms-list"></div>
+        </div>
+
+        <div class="log-section">
+          <div class="section-label">RECENT AI ADAPTATION LOG</div>
+          <div id="aiLogList" class="ai-log"></div>
+        </div>
+
+        <details class="llm-drawer">
+          <summary>Optional BYOK Live LLM Twist (Groq / OpenAI / Local Ollama)</summary>
+          <div class="llm-form">
+            <input id="llmUrl" type="url" value="https://api.groq.com/openai/v1/chat/completions" placeholder="OpenAI-compat endpoint" />
+            <input id="llmModel" type="text" value="llama-3.1-8b-instant" placeholder="Model ID" />
+            <input id="llmKey" type="password" placeholder="API key (browser memory only)" />
+            <button id="llmTwistBtn" class="btn btn-primary btn-sm" type="button">Inject Live LLM Crisis</button>
+            <div id="llmStatus" class="llm-status"></div>
+          </div>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
