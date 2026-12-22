@@ -208,7 +208,7 @@ export class BrokeAndDueGame {
     this.player.shieldTime = 2.8;
     this.player.shieldCooldown = 5.5;
     this.addBurst(this.player.x, this.player.y, '#38bdf8', 14);
-    this.addFloater(this.player.x, this.player.y - 24, 'DND FOCUS SHIELD!', '#38bdf8');
+    this.addFloater(this.player.x, this.player.y - 44, 'DND FOCUS SHIELD!', '#38bdf8');
     this.emitAudio('shield');
     return true;
   }

@@ -315,15 +315,15 @@ export function renderGameCanvas(ctx, game) {
   ctx.arc(pl.x + 3 + ex, pl.y - 3 + ey + bob, 2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Mini Flow badge above player if studying
+  // Mini Flow badge cleanly BELOW player shadow so floating combat text above player never collides!
   if (game.flowMultiplier > 1.08) {
-    roundRect(ctx, pl.x - 28, pl.y - 34, 56, 16, 8);
-    ctx.fillStyle = 'rgba(14, 165, 233, 0.9)';
+    roundRect(ctx, pl.x - 30, pl.y + 18, 60, 16, 8);
+    ctx.fillStyle = 'rgba(14, 165, 233, 0.92)';
     ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.font = '800 10px Consolas, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(`FLOW ${game.flowMultiplier.toFixed(1)}×`, pl.x, pl.y - 22.5);
+    ctx.fillText(`FLOW ${game.flowMultiplier.toFixed(1)}×`, pl.x, pl.y + 29.5);
   }
   ctx.restore();
 

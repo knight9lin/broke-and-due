@@ -36,7 +36,7 @@ html, body {
 .topbar-inner {
   max-width: 1380px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 8px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -110,10 +110,10 @@ html, body {
 .layout {
   max-width: 1380px;
   margin: 0 auto;
-  padding: 14px 20px 20px;
+  padding: 10px 20px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 /* Top HUD Strip */
@@ -126,7 +126,7 @@ html, body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 11px;
-  padding: 9px 13px;
+  padding: 7px 12px;
 }
 .hud-card.danger { border-color: rgba(251, 113, 133, 0.7); background: rgba(136, 19, 55, 0.24); }
 .hud-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; font-weight: 800; color: var(--ink-soft); letter-spacing: 0.04em; }
@@ -286,10 +286,10 @@ kbd {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 14px 15px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 .ai-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--cyan); }
@@ -331,8 +331,8 @@ kbd {
 .ai-log {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-height: 158px;
+  gap: 5px;
+  max-height: 116px;
   overflow-y: auto;
 }
 .log-entry {

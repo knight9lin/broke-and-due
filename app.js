@@ -169,7 +169,7 @@ function syncHud() {
   }).join('');
 
   els.aiLogList.innerHTML = game.ai.decisionLog.length
-    ? game.ai.decisionLog.slice(0, 4).map(l => `
+    ? game.ai.decisionLog.slice(0, 3).map(l => `
         <div class="log-entry">
           <strong>${l.timeSec}s · ${esc(l.label)}</strong>: ${esc(l.reason)}
           ${l.outcome ? `<span class="log-out">↳ Outcome: ${esc(l.outcome)}</span>` : ''}
